@@ -27,11 +27,11 @@ dependencies = [
     "numpy",
     "PySide6",
     "opencv-python-headless",
+    "matplotlib",
     "scipy",
     "NodeGraphQt",
     "transforms3d",
     "setuptools",
-    "open3d"
 ]
 
 [project.urls]
@@ -44,6 +44,9 @@ dev = [
     "ruff",
     "build",
     "twine"
+]
+lidar2lidar = [
+    "open3d"
 ]
 [project.scripts]
 ros2_calib = "ros2_calib.main:main"

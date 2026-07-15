@@ -23,8 +23,8 @@
 from functools import partial
 
 import cv2
-import matplotlib.cm as cm
 import numpy as np
+from matplotlib import colormaps
 from PySide6.QtCore import QEvent, QPointF, Qt, Signal
 from PySide6.QtGui import QBrush, QColor, QImage, QPen, QPixmap
 from PySide6.QtWidgets import (
@@ -716,7 +716,7 @@ class DualCalibrationWidget(QWidget):
         max_val,
     ):
         """Create colors for point cloud visualization."""
-        cmap = cm.get_cmap(colormap_name)
+        cmap = colormaps[colormap_name]
 
         if colorization_mode == "Distance":
             distances = np.linalg.norm(points_cam, axis=1)
