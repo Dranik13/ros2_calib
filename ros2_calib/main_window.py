@@ -58,7 +58,6 @@ from .bag_handler import (
 from .calibration_widget import CalibrationWidget
 from .common import UIStyles
 from .frame_selection_widget import FrameSelectionWidget
-from .lidar2lidar_o3d_widget import launch_lidar2lidar_calibration
 from .tf_graph_widget import TFGraphWidget
 
 
@@ -892,6 +891,8 @@ class MainWindow(QMainWindow):
 
     def _run_lidar_calibration_thread(self, pc1, pc2, initial_transform):
         try:
+            from .lidar2lidar_o3d_widget import launch_lidar2lidar_calibration
+
             launch_lidar2lidar_calibration(
                 pc1, pc2, initial_transform, self._on_lidar_calibration_completed
             )
